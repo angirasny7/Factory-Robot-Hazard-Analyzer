@@ -9,6 +9,7 @@ import java.util.Scanner;
  * UC4: Introduce Input Validation
  * UC5: Refactor Validation into Separate Method
  * UC6: Introduce Custom Exception
+ * UC7: Machinery State Risk Mapping
  */
 public class FactoryRobotHazardAnalyzer {
 
@@ -55,24 +56,24 @@ public class FactoryRobotHazardAnalyzer {
                     "Error: Worker density must be 1-20");
         }
 
-        if (!machineryState.equals("Worn")
-                && !machineryState.equals("Faulty")
-                && !machineryState.equals("Critical")) {
-            throw new RobotSafetyException(
-                    "Error: Unsupported machinery state");
-        }
-
-        double machineRiskFactor = 0.0;
-
-        if (machineryState.equals("Worn")) {
-            machineRiskFactor = 1.3;
-        } else if (machineryState.equals("Faulty")) {
-            machineRiskFactor = 2.0;
-        } else if (machineryState.equals("Critical")) {
-            machineRiskFactor = 3.0;
-        }
+        double machineRiskFactor = getMachineRiskFactor(machineryState);
 
         return ((1.0 - armPrecision) * 15.0)
                 + (workerDensity * machineRiskFactor);
+    }
+
+    public static double getMachineRiskFactor(String machineryState)
+            throws RobotSafetyException {
+
+        if (machineryState.equals("Worn")) {
+            return 1.3;
+        } else if (machineryState.equals("Faulty")) {
+            return 2.0;
+        } else if (machineryState.equals("Critical")) {
+            return 3.0;
+        } else {
+            throw new RobotSafetyException(
+                    "Error: Unsupported machinery state");
+        }
     }
 }
