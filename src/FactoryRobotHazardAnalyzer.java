@@ -8,6 +8,7 @@ import java.util.Scanner;
  * UC3: Calculate Hazard Risk Score
  * UC4: Introduce Input Validation
  * UC5: Refactor Validation into Separate Method
+ * UC6: Introduce Custom Exception
  */
 public class FactoryRobotHazardAnalyzer {
 
@@ -27,30 +28,38 @@ public class FactoryRobotHazardAnalyzer {
         scanner.nextLine();
         String machineryState = scanner.nextLine();
 
-        double hazardRisk = calculateHazardRisk(
-                armPrecision, workerDensity, machineryState);
+        try {
+            double hazardRisk = calculateHazardRisk(
+                    armPrecision, workerDensity, machineryState);
 
-        if (hazardRisk != -1.0) {
             System.out.println("Robot Hazard Risk Score: " + hazardRisk);
+
+        } catch (RobotSafetyException e) {
+            System.out.println(e.getMessage());
         }
 
         scanner.close();
     }
 
     public static double calculateHazardRisk(
-            double armPrecision, int workerDensity, String machineryState) {
+            double armPrecision, int workerDensity, String machineryState)
+            throws RobotSafetyException {
 
         if (armPrecision < 0.0 || armPrecision > 1.0) {
-            System.out.println("Error: Arm precision must be 0.0-1.0");
-            return -1.0;
-        } else if (workerDensity < 1 || workerDensity > 20) {
-            System.out.println("Error: Worker density must be 1-20");
-            return -1.0;
-        } else if (!machineryState.equals("Worn")
+            throw new RobotSafetyException(
+                    "Error: Arm precision must be 0.0-1.0");
+        }
+
+        if (workerDensity < 1 || workerDensity > 20) {
+            throw new RobotSafetyException(
+                    "Error: Worker density must be 1-20");
+        }
+
+        if (!machineryState.equals("Worn")
                 && !machineryState.equals("Faulty")
                 && !machineryState.equals("Critical")) {
-            System.out.println("Error: Unsupported machinery state");
-            return -1.0;
+            throw new RobotSafetyException(
+                    "Error: Unsupported machinery state");
         }
 
         double machineRiskFactor = 0.0;
