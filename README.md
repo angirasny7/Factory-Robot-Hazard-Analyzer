@@ -1,51 +1,51 @@
 # Factory-Robot-Hazard-Analyzer-System
 
-The Factory Robot Hazard Analyzer System evaluates the hazard risk of a factory robot based on arm precision, worker density, and machinery state.
+The Factory Robot Hazard Analyzer System is designed to assess potential safety risks associated with factory robots using three parameters: arm precision, worker density, and machinery condition.
 
 ## Use Case 1: Display Static Hazard Message
 
 ### Description
 
-Displays a static message indicating the purpose of the system. When the program is executed, it prints "Factory Robot Hazard Analyzer" to the console.
+Introduces the application by displaying its name on the console. Whenever the program starts, it prints "Factory Robot Hazard Analyzer" to identify the system.
 
 ## Use Case 2: Accept Robot Hazard Inputs
 
 ### Description
 
-Accepts the required robot hazard inputs from the user using Scanner. The user enters the arm precision, worker density, and machinery state, and the program displays the entered values without performing any validation.
+Takes the necessary details from the user through Java's Scanner class. These details include arm precision, worker density, and machinery state. The application then prints the values entered by the user without checking their validity.
 
 ## Use Case 3: Calculate Hazard Risk Score
 
 ### Description
 
-Calculates and displays the robot hazard risk score using the arm precision, worker density, and machinery state provided by the user. The inputs are assumed to be valid and no validation is performed at this stage.
+Uses the three inputs supplied by the user to determine the robot's hazard risk score. At this stage, the program assumes that all entered values are correct and directly applies the risk calculation formula.
 
 ## Use Case 4: Introduce Validation Using Conditional Logic
 
 ### Description
 
-Validates the arm precision, worker density, and machinery state using conditional statements. If any input is invalid, the program displays an appropriate error message. If all inputs are valid, the hazard risk score is calculated and displayed.
+Adds input checks using if-else statements to ensure that arm precision, worker density, and machinery state meet the required conditions. When an invalid value is found, the corresponding error message is displayed. The risk score is calculated only when all inputs pass validation.
 
 ## Use Case 5: Refactor Validation into a Separate Method
 
 ### Description
 
-Refactors the validation and hazard risk calculation logic into a separate `calculateHazardRisk()` method. The method accepts arm precision, worker density, and machinery state as parameters, validates the inputs, and returns the calculated hazard risk score while keeping the `main()` method minimal.
+Improves the program structure by moving input verification and risk score computation into a dedicated `calculateHazardRisk()` method. This method receives the three input parameters, checks their validity, and returns the calculated score. As a result, the `main()` method becomes simpler and easier to follow.
 
 ## Use Case 6: Introduce Custom Exception - RobotSafetyException
 
 ### Description
 
-Introduces a custom `RobotSafetyException` to handle invalid robot hazard inputs. The `calculateHazardRisk()` method throws the custom exception when an invalid input is detected, while the `main()` method uses a try-catch block to handle the exception and display the appropriate error message.
+Adds a user-defined exception named `RobotSafetyException` for managing invalid hazard inputs. Whenever validation fails, the `calculateHazardRisk()` method raises this exception with the relevant error message. The `main()` method catches it through a try-catch block and displays the message to the user.
 
 ## Use Case 7: Machinery State Risk Mapping
 
 ### Description
 
-Implements structured machinery state risk mapping by assigning a specific risk factor to each supported machinery state. The system supports Worn, Faulty, and Critical states and throws a RobotSafetyException when an unsupported machinery state is entered.
+Introduces a dedicated mechanism for determining the risk factor associated with each machinery condition. The system assigns factors of 1.3, 2.0, and 3.0 to Worn, Faulty, and Critical states, respectively. If the user enters a state outside these supported options, a `RobotSafetyException` is raised.
 
 ## Use Case 8: Fully Modular and OOPS-Compliant Hazard Analyzer
 
 ### Description
 
-Refactors the Factory Robot Hazard Analyzer into a fully modular OOP-based design. The main class handles user input and output, while the RobotHazardAuditor class handles validation, machinery state risk mapping, and hazard risk calculation. Invalid inputs are handled using the custom RobotSafetyException.
+Transforms the application into a modular, object-oriented system by distributing responsibilities across separate classes. The `FactoryRobotHazardAnalyzer` class manages user interaction, while `RobotHazardAuditor` performs input validation, machinery risk mapping, and hazard score calculation. The custom `RobotSafetyException` ensures that invalid inputs are handled consistently.
