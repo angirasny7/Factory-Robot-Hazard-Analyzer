@@ -1,51 +1,164 @@
-# Factory-Robot-Hazard-Analyzer-System
+# Factory Robot Hazard Analyzer
 
-The Factory Robot Hazard Analyzer System is designed to assess potential safety risks associated with factory robots using three parameters: arm precision, worker density, and machinery condition.
+## Project Overview
 
-## Use Case 1: Display Static Hazard Message
+The **Factory Robot Hazard Analyzer** is a Java-based application designed to evaluate potential safety risks associated with industrial robots operating in factory environments.
 
-### Description
+The system determines a hazard risk score using three important parameters: **arm precision, worker density, and machinery condition**. It validates user inputs, maps machinery conditions to their corresponding risk factors, and calculates the overall hazard score.
 
-Introduces the application by displaying its name on the console. Whenever the program starts, it prints "Factory Robot Hazard Analyzer" to identify the system.
+The project is developed incrementally through eight use cases, progressing from a basic console application to a modular, object-oriented design.
 
-## Use Case 2: Accept Robot Hazard Inputs
+## Objectives
 
-### Description
+- Analyze potential safety risks associated with factory robots.
+- Accept robot-related parameters through console input.
+- Calculate hazard risk scores using the provided inputs.
+- Validate user inputs before performing calculations.
+- Implement custom exception handling for invalid inputs.
+- Map machinery conditions to appropriate risk factors.
+- Apply object-oriented programming principles.
+- Maintain a structured development workflow using Git and GitHub.
 
-Takes the necessary details from the user through Java's Scanner class. These details include arm precision, worker density, and machinery state. The application then prints the values entered by the user without checking their validity.
+## Use Cases Implemented
 
-## Use Case 3: Calculate Hazard Risk Score
+### UC1 – Display Static Hazard Message
+- Display the application name when the program starts.
+- Introduce the Factory Robot Hazard Analyzer through a console message.
 
-### Description
+### UC2 – Accept Robot Hazard Inputs
+- Accept arm precision, worker density, and machinery state from the user.
+- Use Java's `Scanner` class for console input.
+- Display the values entered by the user.
 
-Uses the three inputs supplied by the user to determine the robot's hazard risk score. At this stage, the program assumes that all entered values are correct and directly applies the risk calculation formula.
+### UC3 – Calculate Hazard Risk Score
+- Calculate the hazard risk score using the three input parameters.
+- Apply the risk calculation without input validation at this stage.
 
-## Use Case 4: Introduce Validation Using Conditional Logic
+### UC4 – Introduce Validation Using Conditional Logic
+- Validate arm precision, worker density, and machinery state using `if-else` statements.
+- Display appropriate error messages for invalid inputs.
+- Calculate the risk score only when all inputs are valid.
 
-### Description
+### UC5 – Refactor Validation into a Separate Method
+- Move validation and risk calculation into `calculateHazardRisk()`.
+- Pass the three input parameters to the method.
+- Return the calculated hazard score.
+- Simplify the `main()` method through method-level separation.
 
-Adds input checks using if-else statements to ensure that arm precision, worker density, and machinery state meet the required conditions. When an invalid value is found, the corresponding error message is displayed. The risk score is calculated only when all inputs pass validation.
+### UC6 – Introduce Custom Exception: RobotSafetyException
+- Create a user-defined exception named `RobotSafetyException`.
+- Throw the exception when an input fails validation.
+- Handle exceptions using `try-catch` blocks.
+- Display meaningful error messages to the user.
 
-## Use Case 5: Refactor Validation into a Separate Method
+### UC7 – Machinery State Risk Mapping
+- Introduce a dedicated mechanism for machinery condition risk mapping.
+- Assign risk factors based on machinery state:
 
-### Description
+| Machinery State | Risk Factor |
+|---|---:|
+| Worn | 1.3 |
+| Faulty | 2.0 |
+| Critical | 3.0 |
 
-Improves the program structure by moving input verification and risk score computation into a dedicated `calculateHazardRisk()` method. This method receives the three input parameters, checks their validity, and returns the calculated score. As a result, the `main()` method becomes simpler and easier to follow.
+- Raise `RobotSafetyException` when an unsupported machinery state is entered.
 
-## Use Case 6: Introduce Custom Exception - RobotSafetyException
+### UC8 – Fully Modular and OOP-Compliant Hazard Analyzer
+- Refactor the application into separate classes based on responsibilities.
+- Use `FactoryRobotHazardAnalyzer` to manage user interaction.
+- Use `RobotHazardAuditor` for input validation, machinery risk mapping, and hazard score calculation.
+- Use `RobotSafetyException` for consistent handling of invalid inputs.
+- Improve maintainability, readability, and code reusability through modular design.
 
-### Description
+## Project Structure
 
-Adds a user-defined exception named `RobotSafetyException` for managing invalid hazard inputs. Whenever validation fails, the `calculateHazardRisk()` method raises this exception with the relevant error message. The `main()` method catches it through a try-catch block and displays the message to the user.
+```text
+Factory-Robot-Hazard-Analyzer/
+│
+└── src/
+    ├── FactoryRobotHazardAnalyzer.java
+    ├── RobotHazardAuditor.java
+    └── RobotSafetyException.java
+```
 
-## Use Case 7: Machinery State Risk Mapping
+## Technologies Used
 
-### Description
+- Java
+- Oracle OpenJDK
+- IntelliJ IDEA
+- Git
+- GitHub
 
-Introduces a dedicated mechanism for determining the risk factor associated with each machinery condition. The system assigns factors of 1.3, 2.0, and 3.0 to Worn, Faulty, and Critical states, respectively. If the user enters a state outside these supported options, a `RobotSafetyException` is raised.
+## Java Concepts Applied
 
-## Use Case 8: Fully Modular and OOPS-Compliant Hazard Analyzer
+- Object-Oriented Programming
+- Classes and Objects
+- Encapsulation
+- Methods and Method Decomposition
+- Conditional Statements
+- User Input Using Scanner
+- Exception Handling
+- Custom Exceptions
+- Modular Programming
+- Separation of Responsibilities
 
-### Description
+## Git Branching Strategy
 
-Transforms the application into a modular, object-oriented system by distributing responsibilities across separate classes. The `FactoryRobotHazardAnalyzer` class manages user interaction, while `RobotHazardAuditor` performs input validation, machinery risk mapping, and hazard score calculation. The custom `RobotSafetyException` ensures that invalid inputs are handled consistently.
+The project follows a feature-based Git workflow to implement and track each use case independently.
+
+| Branch | Purpose |
+|---|---|
+| `main` | Project documentation |
+| `develop` | Integrated development branch |
+| `feature/UC1-display-static-message` | Display the application message |
+| `feature/UC2-accept-inputs` | Accept robot hazard inputs |
+| `feature/UC3-calculate-hazard-risk` | Calculate hazard risk score |
+| `feature/UC4-input-validation` | Introduce input validation |
+| `feature/UC5-refactor-validation` | Refactor validation into a separate method |
+| `feature/UC6-custom-exception` | Implement custom exception handling |
+| `feature/UC7-machinery-risk-mapping` | Map machinery states to risk factors |
+| `feature/UC8-modular-oops-design` | Implement modular OOP architecture |
+
+Each use case is developed in its own feature branch and merged into `develop` after implementation.
+
+## How to Run
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/angirasny7/Factory-Robot-Hazard-Analyzer.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd Factory-Robot-Hazard-Analyzer
+```
+
+3. Open the project in IntelliJ IDEA.
+
+4. Configure the Java JDK.
+
+5. Compile the Java source files from the project root:
+
+```bash
+javac -d out .\src\*.java
+```
+
+6. Run the application:
+
+```bash
+java -cp out FactoryRobotHazardAnalyzer
+```
+
+7. Follow the console instructions and provide the required robot hazard parameters.
+
+## Learning Outcomes
+
+- Developed a Java application incrementally through multiple use cases.
+- Practiced input handling and conditional validation.
+- Learned to design and implement custom exceptions.
+- Applied modular programming and object-oriented design principles.
+- Understood separation of responsibilities across multiple classes.
+- Gained practical experience with Git branching, merging, and version control.
+- Improved code readability, maintainability, and reusability.
